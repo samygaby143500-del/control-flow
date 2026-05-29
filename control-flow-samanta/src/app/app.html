@@ -1,0 +1,38 @@
+<div>
+  <h3>Login</h3>
+
+  @if (usuarioLogueado) {
+   <p>Bienvenido</p>
+   <button (click)="logout()">cerrar sesion</button>
+
+  }@else {
+   <p>Inicia sesion</p>
+   <button  (click)="login()">Iniciar sesion</button>
+
+  }
+
+</div>
+
+<hr>
+
+<div>
+ <h3>Lista productos</h3>
+ <button (click)="vaciarLista()">Vaciar Lista</button>
+  @for (p of productos; track p.id) {
+    <p><strong>{{p.nombre}}</strong> --> ${{p.precio}} </p>
+  }
+
+  <hr>
+
+  <input [(ngModel)]="busqueda" placeholder="Buscar producto...">
+  @for (p of productos; track p.id; let i = $index, first = $first, last = $last) {
+     <p>{{ i + 1 }}. {{ p.nombre }}</p>
+      @if (last) { <p>—</p> }
+
+  }@empty{
+    <p>No hay disponibles</p>
+
+  }
+
+</div>
+
